@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>ZADDA — Personal Website</title>
+  <style>
+    :root { --gold:#d8b66a; --gold-light:#f2d99b; --bg:#090909; --panel:#141414; --muted:#aaa49a; }
+    * { box-sizing:border-box; scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:#f6f2e9; font-family:Arial,Helvetica,sans-serif; line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1080px,92%); margin:auto; }
+    header { position:sticky; top:0; z-index:5; background:rgba(9,9,9,.92); border-bottom:1px solid #302719; backdrop-filter:blur(12px); }
+    nav { min-height:68px; display:flex; justify-content:space-between; align-items:center; gap:18px; }
+    .brand { color:var(--gold); font-weight:900; letter-spacing:4px; font-size:20px; }
+    .navlinks { display:flex; gap:20px; flex-wrap:wrap; font-size:13px; color:#ddd4c3; }
+    .navlinks a:hover { color:var(--gold-light); }
+    .hero { min-height:540px; display:grid; align-items:center; padding:70px 0; background:linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.62)),url('assets/view-mountain.webp') center/cover; border-bottom:1px solid #332817; }
+    .eyebrow { color:var(--gold); letter-spacing:4px; text-transform:uppercase; font-size:12px; font-weight:bold; }
+    h1 { font-size:clamp(46px,9vw,88px); line-height:1.02; margin:16px 0; letter-spacing:-3px; }
+    h1 span { color:var(--gold); }
+    .hero p { max-width:540px; color:#d0c9bd; font-size:17px; }
+    .btn { display:inline-block; margin-top:18px; padding:12px 20px; border:1px solid var(--gold); color:var(--gold-light); border-radius:3px; font-weight:bold; letter-spacing:1px; font-size:12px; }
+    .btn:hover { background:var(--gold); color:#111; }
+    section { padding:76px 0; }
+    .section-tag { color:var(--gold); letter-spacing:3px; text-transform:uppercase; font-size:11px; font-weight:bold; }
+    h2 { font-size:clamp(28px,5vw,42px); margin:8px 0 28px; }
+    .about-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; }
+    .panel { background:var(--panel); border:1px solid #302719; padding:25px; border-radius:8px; }
+    .muted { color:var(--muted); }
+    .facts { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .fact { padding:15px; background:#0e0e0e; border:1px solid #2b2418; border-radius:5px; }
+    .fact small { display:block; color:var(--muted); font-size:11px; letter-spacing:1px; }
+    .fact strong { color:var(--gold-light); font-size:17px; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:22px 0; }
+    .stat { text-align:center; padding:22px 10px; background:linear-gradient(145deg,#191919,#0e0e0e); border:1px solid #40331d; border-radius:7px; }
+    .stat strong { display:block; color:var(--gold-light); font-size:clamp(25px,5vw,38px); }
+    .stat span { color:var(--muted); font-size:12px; }
+    .feature-img { width:100%; display:block; border:1px solid #4b3b20; border-radius:7px; }
+    .music-grid { display:grid; grid-template-columns:1fr 1fr; gap:25px; align-items:center; }
+    .artist-list { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0; list-style:none; }
+    .artist-list li { padding:10px 12px; border-left:2px solid var(--gold); background:#141414; }
+    .gallery { display:grid; grid-template-columns:repeat(6,1fr); gap:13px; }
+    .gallery figure { margin:0; overflow:hidden; border:1px solid #3a2e1b; border-radius:6px; background:#141414; }
+    .gallery figure:nth-child(1), .gallery figure:nth-child(4) { grid-column:span 3; }
+    .gallery figure:nth-child(2), .gallery figure:nth-child(3), .gallery figure:nth-child(5) { grid-column:span 2; }
+    .gallery img { width:100%; height:260px; display:block; object-fit:cover; transition:transform .3s; }
+    .gallery figure:hover img { transform:scale(1.04); }
+    figcaption { padding:10px 12px; color:var(--gold-light); font-size:12px; }
+    footer { border-top:1px solid #302719; padding:25px 0; color:var(--muted); text-align:center; font-size:12px; }
+    @media(max-width:700px) {
+      nav { align-items:flex-start; flex-direction:column; padding:14px 0; }
+      .navlinks { gap:13px; }
+      .hero { min-height:480px; }
+      .about-grid,.music-grid { grid-template-columns:1fr; }
+      .gallery { grid-template-columns:repeat(2,1fr); }
+      .gallery figure:nth-child(n) { grid-column:span 1; }
+      .gallery img { height:220px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">ZADDA.</a>
+      <div class="navlinks">
+        <a href="#about">ABOUT</a><a href="#mlbb">MLBB</a><a href="#music">MUSIC</a><a href="#gallery">GALLERY</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="eyebrow">Personal website · 2026</div>
+        <h1>HELLO,<br><span>I'M ZADDA.</span></h1>
+        <p>A little corner of the internet about my interests, Mobile Legends, music, and moments worth keeping.</p>
+        <a class="btn" href="#about">EXPLORE MY WEBSITE ↓</a>
+      </div>
+    </section>
+
+    <section id="about" class="wrap">
+      <div class="section-tag">01 / About</div>
+      <h2>Get to know me.</h2>
+      <div class="about-grid">
+        <div><p class="muted">Welcome to my personal website. I'm Zadda. I enjoy gaming, listening to music, and learning how to build websites. This is my first personal web project.</p><p class="muted">Built with HTML, CSS, and a little JavaScript.</p></div>
+        <div class="panel facts">
+          <div class="fact"><small>NAME</small><strong>Zadda</strong></div>
+          <div class="fact"><small>INTEREST</small><strong>Gaming</strong></div>
+          <div class="fact"><small>GAME</small><strong>MLBB</strong></div>
+          <div class="fact"><small>CURRENT SKILL</small><strong>Web Dev</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mlbb" class="wrap">
+      <div class="section-tag">02 / Mobile Legends</div>
+      <h2>My MLBB profile.</h2>
+      <div class="panel">
+        <p class="muted">My current main hero: <strong style="color:var(--gold-light)">NOLAN</strong> · Role: Jungler</p>
+        <div class="stats">
+          <div class="stat"><strong>86</strong><span>MATCHES</span></div>
+          <div class="stat"><strong>81.40%</strong><span>WIN RATE</span></div>
+          <div class="stat"><strong>13</strong><span>MVP</span></div>
+        </div>
+        <img class="feature-img" src="assets/mlbb-stats.webp" alt="Screenshot statistik Mobile Legends Zadda">
+        <p class="muted" style="font-size:12px;margin-bottom:0">Statistics shown are from the screenshot provided.</p>
+      </div>
+    </section>
+
+    <section id="music" class="wrap">
+      <div class="section-tag">03 / Music</div>
+      <h2>My year in music.</h2>
+      <div class="music-grid">
+        <img class="feature-img" src="assets/spotify-wrapped.webp" alt="Spotify Wrapped Zadda">
+        <div><p class="muted">Some artists and songs in my Spotify Wrapped.</p>
+          <ul class="artist-list"><li>Justin Bieber</li><li>Daniel Caesar</li><li>Lil Wayne</li><li>Drake</li><li>Future</li></ul>
+          <p class="muted" style="font-size:12px">Top genre: Pop Rap · Minutes listened: 3,455</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="wrap">
+      <div class="section-tag">04 / Gallery</div>
+      <h2>Moments & memories.</h2>
+      <div class="gallery">
+        <figure><img src="assets/view-mountain.webp" alt="Mountain landscape"><figcaption>Mountain view</figcaption></figure>
+        <figure><img src="assets/village-view.webp" alt="Village road and mountain"><figcaption>Village view</figcaption></figure>
+        <figure><img src="assets/spotify-wrapped.webp" alt="Spotify Wrapped"><figcaption>Music recap</figcaption></figure>
+        <figure><img src="assets/childhood-photo.webp" alt="Childhood photo"><figcaption>A childhood memory</figcaption></figure>
+        <figure><img src="assets/mlbb-stats.webp" alt="Mobile Legends statistics"><figcaption>MLBB statistics</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 ZADDA. Built while learning web development.</div></footer>
+</body>
+</html>
